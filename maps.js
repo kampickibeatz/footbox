@@ -5,6 +5,7 @@ import {beast} from './beasts.js';
 import {houses,trees,leafMat} from './miasto.js';
 import more,{hill} from './maps2.js';
 import {hillA,hillK,PR} from './maps3.js';export {PR};
+import {RL} from './maps4.js';
 const V=T.Vector3,PI=Math.PI,{sin,cos,abs,max,min,hypot:hyp,sqrt,floor}=Math,C=(...a)=>new T.Color(...a);
 const lerp=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 let sd=7;const R=(a=1,b)=>{sd=(sd*16807)%2147483647;const u=sd/2147483647;return b===undefined?u*a:a+u*(b-a)},pk=a=>a[floor(R()*a.length)];
@@ -37,11 +38,22 @@ export const MAPS=[
  {id:'ksiegi',n:'Biblioteka Aleksandryjska',d:'Regały po sam sufit',fl:1,F:{...DF,flat:1,hx:32,hz:19.5,rc:3,rp:.3},ob:[...sym4(10,10,1.05),...sym4(20,7,1.05)]},
  {id:'uczta',n:'Stół olbrzyma',d:'Ser, winogrona i paluszki',fl:1,F:{...DF,flat:1,hx:32.5,hz:20,rc:6,rp:.35},ob:[...sym(10,-10.5,1.2),...sym(18,9,1.2),...sym(3,14,1.1)]},
  {id:'sen',n:'Sen Bachusa',d:'Lizaki, bąble i latające wyspy',fl:1,F:{...DF,flat:1,hx:32.5,hz:20.5,rc:12,rp:2,mg:.9},ob:[...sym(11,-10,1.1),...sym(17,9,1.1)]},
- {id:'planeta',n:'Pusta Planeta',d:'Biegasz po wnętrzu kuli, bramka wisi nad głową',fl:1,grav:1,F:{...DF,flat:1,hx:34,hz:20.5,rc:9,rp:1.5,mg:.8},ob:[...sym(12,-10,1),...sym(18,9,1)]},
+ {id:'planeta',n:'Pusta Planeta',d:'Biegasz po wnętrzu kuli, bramka wisi nad głową',fl:1,grav:1,pr:42,F:{...DF,flat:1,hx:34,hz:20.5,rc:9,rp:1.5,mg:.8},ob:[...sym(12,-10,1),...sym(18,9,1)]},
  {id:'alpy',n:'Alpejska przełęcz',d:'Śnieg i ostre zakręty, 2 okrążenia',race:1,laps:2,F:{...DF,hx:66,hz:56,rc:5,rp:.35,tw:4.4,tn:560,trk:[[0,-30],[16,-31],[32,-28],[44,-18],[40,-4],[28,2],[30,14],[42,22],[36,34],[20,36],[8,28],[0,16],[-12,14],[-16,26],[-26,36],[-42,32],[-46,18],[-36,8],[-24,0],[-30,-12],[-44,-18],[-36,-30],[-18,-30]],hf:hillA}},
- {id:'wawoz',n:'Czerwony wąwóz',d:'Skalne łuki i kute fasady, 2 okrążenia',race:1,laps:2,F:{...DF,hx:66,hz:56,rc:5,rp:.35,tw:4.4,tn:560,trk:[[0,-22],[16,-24],[34,-30],[46,-22],[44,-6],[30,-2],[20,8],[30,20],[44,24],[38,36],[20,34],[2,24],[-12,30],[-28,36],[-44,28],[-40,12],[-24,8],[-18,-4],[-32,-10],[-46,-20],[-36,-32],[-18,-26]],hf:hillK}}];
+ {id:'wawoz',n:'Czerwony wąwóz',d:'Skalne łuki i kute fasady, 2 okrążenia',race:1,laps:2,F:{...DF,hx:66,hz:56,rc:5,rp:.35,tw:4.4,tn:560,trk:[[0,-22],[16,-24],[34,-30],[46,-22],[44,-6],[30,-2],[20,8],[30,20],[44,24],[38,36],[20,34],[2,24],[-12,30],[-28,36],[-44,28],[-40,12],[-24,8],[-18,-4],[-32,-10],[-46,-20],[-36,-32],[-18,-26]],hf:hillK}},
+ {id:'schody',n:'Niekończące się schody',d:'Dwa poziomy boiska i schody donikąd',fl:1,nb:1,F:{...DF,flat:1,hx:35,hz:20.5,rc:6,rp:1.2,mg:.7,rl:RL.schody},ob:[...sym(3.2,-9.6,.85),...sym(17,10.5,1)]},
+ {id:'zigurat',n:'Świątynia w dżungli',d:'Piramida na środku i świecące glify',fl:1,nb:1,F:{...DF,flat:1,hx:34,hz:21,rc:8,rp:1.2,mg:.7,rl:RL.zigurat},ob:[...sym(18.5,0,.9)]},
+ {id:'rampy',n:'Neonowe Rampy',d:'Skatepark pod różowym słońcem',fl:1,nb:1,F:{...DF,flat:1,hx:34,hz:20.5,rc:9,rp:1.8,mg:.8,rl:RL.rampy},ob:[]},
+ {id:'atlantyda',n:'Atlantyda',d:'Dno morza, gejzery bąbli wyrzucają w górę',fl:1,nb:1,g:11,F:{...DF,flat:1,hx:34,hz:20.5,rc:10,rp:1.4,mg:.8,rl:RL.atlantyda},ob:[...sym(0,8.5,1.5,{lava:1,gey:1}),...sym(19.5,3.5,1.4,{lava:1,gey:1}),...sym(5,-13.5,1)]},
+ {id:'labirynt',n:'Labirynt Minotaura',d:'Żywopłoty, zaułki i zasadzki',fl:1,F:{...DF,flat:1,hx:34,hz:20.5,rc:5,rp:.4,rl:RL.labirynt},ob:[...sym(14.2,1.2,.9),...sym(17.5,13,.8)]},
+ {id:'wydmy',n:'Wielkie Wydmy',d:'Góra, dół, góra, a piłka turla się sama',fl:1,F:{...DF,flat:1,hx:35,hz:21,rc:12,rp:1.6,mg:.8,rl:RL.wydmy},ob:[...sym(5,13.4,.75),...sym(19,-10.5,.8)]},
+ {id:'budowa',n:'Budowa Koloseum',d:'Rusztowania, bloki i pochylnie',fl:1,F:{...DF,flat:1,hx:36,hz:21.5,rc:4,rp:.4,rl:RL.budowa},ob:[...sym(6,-13,1.1),...sym(19.5,12,.9)]},
+ {id:'lodowa',n:'Lodowa Planeta',d:'Wnętrze zamarzniętej kuli, ślisko',fl:1,grav:1,nb:1,pr:40,ice:10,F:{...DF,flat:1,hx:34,hz:20.5,rc:9,rp:1.5,mg:.8,rl:RL.lodowa},ob:[...sym(12,9.5,1),...sym(18,-9,1.1)]},
+ {id:'lawowa',n:'Planeta Wulkanów',d:'Lawa pod nogami i nad głową',fl:1,grav:1,nb:1,pr:39,F:{...DF,flat:1,hx:34,hz:20.5,rc:9,rp:1.5,mg:.8,rl:RL.lawowa},ob:[...sym(0,11,2,{lava:1}),...sym(14,-8.5,2.1,{lava:1}),...sym(13,11,1)]},
+ {id:'miastop',n:'Planeta Rzym',d:'Nocne miasto dookoła całej kuli',fl:1,grav:1,nb:1,pr:46,F:{...DF,flat:1,hx:38,hz:22.5,rc:7,rp:1.3,mg:.8,gw:4.2,gh:3.4,rl:RL.miastop},ob:[...sym4(17,11.5,.95)]},
+ {id:'ksiezyc',n:'Księżyc',d:'Biegasz po kuli od zewnątrz, słaba grawitacja',fl:1,grav:1,nb:1,pr:-125,g:9.5,F:{...DF,flat:1,hx:33,hz:20,rc:10,rp:1.4,mg:.8,rl:RL.ksiezyc},ob:[...sym(9,-9.5,1),...sym(19,8.5,1.05)]}];
 // każdy tryb ma własne mapy; Pusta Planeta jest wspólna dla zwykłej piłki i Chaosu
-export const SETS={1:['studnia','most','hypo','planeta'],3:['kolo','targ','statek','port','gaj','planeta'],5:['forum','legion','noc','zima','olimp','planeta'],4:['kuznia','zagroda','etna'],6:['termy','ksiegi','oaza'],8:['uczta','sen','wyspa','planeta'],9:['cyrk','szlak','alpy','wawoz']};
+export const SETS={1:['studnia','most','hypo','planeta','ksiezyc','lodowa','rampy','atlantyda'],3:['kolo','targ','statek','port','gaj','planeta','atlantyda','rampy','schody','ksiezyc','lawowa','wydmy','zigurat'],5:['forum','legion','noc','zima','olimp','planeta','miastop','atlantyda','budowa','schody','wydmy','lodowa'],4:['kuznia','zagroda','etna','zigurat','budowa','atlantyda'],6:['termy','ksiegi','oaza','labirynt','ksiezyc'],8:['uczta','sen','wyspa','planeta','rampy','lodowa','lawowa','miastop','atlantyda'],9:['cyrk','szlak','alpy','wawoz']};
 export const byId=id=>MAPS.find(m=>m.id===id)||MAPS[0];
 
 export function Maps(R_,W,P,opt){ // opt: G3, birds, SAND

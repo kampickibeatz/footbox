@@ -97,14 +97,14 @@ export class Rig{
   // długości z postaci spoczynkowej, nie z chwilowej pozy
   const H=this.H,J=n=>new V(...H.j[H.names.indexOf(n)]),rest=nm.map(J);rest[2].y+=.19*this.k;rest[1]=J('neck').lerp(J('chest'),.25);for(const c of R.c)c[2]=rest[c[0]].distanceTo(rest[c[1]])*K;R.rest=rest;
   const f=this.H.root.getWorldQuaternion(new Q);for(let i=0;i<P.length;i++){const w=o.at===undefined?1:(i===o.at?1.9:[0,1,2].includes(i)?1:.62);R.o[i].copy(P[i]).addScaledVector(vel,-w/120);if(o.spin){v0.copy(P[i]).sub(P[0]).cross(o.spin);R.o[i].addScaledVector(v0,1/120)}}this.act=null;this.up=null;return R}
- stepRag(h,wall){const R=this.rag,P=R.p,O=R.o,K=R.K,gr=-13.5*K*h*h;R.t+=h;if(!R.q)R.q=P.map(p=>p.clone());else for(let i=0;i<P.length;i++)R.q[i].copy(P[i]);let mv=0;for(let i=0;i<P.length;i++){const p=P[i],o=O[i],a=.9965,x=p.x+(p.x-o.x)*a,y=p.y+(p.y-o.y)*a+gr,z=p.z+(p.z-o.z)*a;mv+=Math.abs(p.x-o.x)+Math.abs(p.z-o.z)+Math.abs(p.y-o.y);o.copy(p);p.set(x,y,z)}
+ stepRag(h,wall){const R=this.rag,P=R.p,O=R.o,K=R.K,gr=-13.5*(R.gk||1)*K*h*h;R.t+=h;if(!R.q)R.q=P.map(p=>p.clone());else for(let i=0;i<P.length;i++)R.q[i].copy(P[i]);let mv=0;for(let i=0;i<P.length;i++){const p=P[i],o=O[i],a=.9965,x=p.x+(p.x-o.x)*a,y=p.y+(p.y-o.y)*a+gr,z=p.z+(p.z-o.z)*a;mv+=Math.abs(p.x-o.x)+Math.abs(p.z-o.z)+Math.abs(p.y-o.y);o.copy(p);p.set(x,y,z)}
   R.still=mv/P.length/h/K<.35?R.still+h:0;
   for(let it=0;it<7;it++){for(const[a,b,l,k]of R.c){const p=P[a],q=P[b],dx=q.x-p.x,dy=q.y-p.y,dz=q.z-p.z,d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-4,w=R.im[a]+R.im[b],e=(d-l)/d*k,wa=e*R.im[a]/w,wb=e*R.im[b]/w;p.x+=dx*wa;p.y+=dy*wa;p.z+=dz*wa;q.x-=dx*wb;q.y-=dy*wb;q.z-=dz*wb}
    // stawy: łokcie i kolana nie składają się na płasko ani w złą stronę
    const mn=(a,b,l)=>{const p=P[a],q=P[b],d=p.distanceTo(q);if(d<l){v0.copy(q).sub(p).multiplyScalar((l-d)/(d||1)*.5);p.sub(v0);q.add(v0)}};mn(3,5,.26*K);mn(6,8,.26*K);mn(9,11,.36*K);mn(12,14,.36*K);mn(10,13,.15*K);mn(11,14,.16*K);mn(2,0,.60*K);mn(2,5,.2*K);mn(2,8,.2*K);mn(5,0,.18*K);mn(8,0,.18*K);mn(1,10,.42*K);mn(1,13,.42*K);
    v1.copy(P[9]).sub(P[12]);v2.copy(P[1]).sub(P[0]);v3.crossVectors(v1,v2).normalize(); // przód miednicy
    for(const[h_,k_,f_]of[[9,10,11],[12,13,14]]){v0.copy(P[h_]).add(P[f_]).multiplyScalar(.5);v4.copy(P[k_]).sub(v0);const d=v4.dot(v3);if(d<.02*K)P[k_].addScaledVector(v3,(.02*K-d)*.5)}
-   for(let i=0;i<P.length;i++){const p=P[i],o=O[i],g=R.g(p.x,p.z)+R.rad[i];if(p.y<g){const pen=g-p.y;p.y=g;const f=clamp(.12+pen*3,0,.5);p.x-=(p.x-o.x)*f;p.z-=(p.z-o.z)*f;if(o.y<p.y)o.y=lerp(o.y,p.y,.75)}wall?.(p,o,R.rad[i])}
+   for(let i=0;i<P.length;i++){const p=P[i],o=O[i];R.side?.(p,o);const g=R.g(p.x,p.z)+R.rad[i];if(p.y<g){const pen=g-p.y;p.y=g;const f=clamp(.12+pen*3,0,.5);p.x-=(p.x-o.x)*f;p.z-=(p.z-o.z)*f;if(o.y<p.y)o.y=lerp(o.y,p.y,.75)}wall?.(p,o,R.rad[i])}
    if(R.pin){for(const[i,t,k]of R.pin){P[i].lerp(t,k);O[i].lerp(P[i],k*.5)}}}}
  ragLerp(al){const R=this.rag;if(!R.q)return;R.s=R.s||R.p.map(p=>p.clone());for(let i=0;i<R.p.length;i++)R.s[i].lerpVectors(R.q[i],R.p[i],al)}
  fromRag(){const R=this.rag,P=R.s||R.p,b=this.H.b,root=this.H.root,rest=R.rest;root.updateMatrixWorld(true);const iq=root.getWorldQuaternion(new Q).invert(),L=i=>root.worldToLocal(v4.copy(P[i])).clone();const p=P.map((_,i)=>L(i));

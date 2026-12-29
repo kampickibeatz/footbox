@@ -1,5 +1,6 @@
 // Mapy przypisane do trybów: po dwie nowe na tryb oraz Pusta Planeta, na której boisko leży wewnątrz kuli.
 import * as T from 'three';
+import maps4 from './maps4.js';
 const V=T.Vector3,PI=Math.PI,{sin,cos,abs,max,min,hypot:hyp,sqrt,floor}=Math,C=(...a)=>new T.Color(...a);
 export const PR=42; // promień pustej planety w metrach
 export const hillA=(x,z)=>5+3.2*sin(x*.055+.6)+2.4*cos(z*.07+x*.02)+.9*sin(x*.12-z*.1);
@@ -255,4 +256,4 @@ export default function maps3(k){const{R,pk,fb,ss,lerp,hh,NG,srgb,cv,mats,cap,uv
   b.flush();const sun=new V(.06,.99,-.08);g.add(sky({top:[.62,.74,.9],hor:[.6,.72,.6],gnd:[.35,.45,.25],sun,sc:[1.5,1.2,.8],cl:.4,cc:[1,1,1]}));
   return{sun:['#fff0d0',4.2],dir:sun.toArray(),hemi:['#d4e4f6','#8fa860',.95],fill:.35,fog:['#a8cbdc',110,760],ex:.92,fC:[0,0,0],fA:[0,0,0],fK:0,dust:'#8fa860',env:.9}}
  };
- return B}
+ return Object.assign(B,maps4({...k,M,DS,gold,lat,sph,tx,speck,sd,floor_,tiles,SW,bowl,obs,stripes,bend,falls,vulcan,hut}))}
