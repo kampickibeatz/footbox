@@ -28,7 +28,7 @@ for(const k in S.eq)if(!has(S.eq[k]))delete S.eq[k];
 export const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 export const need=l=>300+l*60; // tyle doświadczenia dzieli poziom l od następnego
 export const level=(x=S.xp)=>{let l=1;while(x>=need(l)&&l<999){x-=need(l);l++}return{l,x,n:need(l)}};
-export function addXp(n){const a=level().l;S.xp+=Math.round(n);const b=level().l;let c=0;for(let l=a+1;l<=b;l++)c+=l%5?80:300;S.coins+=c;keep();return{up:b-a,coins:c,l:b}}
+export function addXp(n){const a=level().l;S.xp+=Math.round(n);const b=level().l;let c=0;for(let l=a+1;l<=b;l++)c+=l%5?110:400;S.coins+=c;keep();return{up:b-a,coins:c,l:b}}
 export function buy(id){const i=BY[id];if(!i||has(id)||S.coins<price(i))return false;S.coins-=price(i);S.own.push(id);keep();return true}
 /* ---- sklep dnia: ten sam dla wszystkich, zmienia się o północy ---- */
 const rng=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
