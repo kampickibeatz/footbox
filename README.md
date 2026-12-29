@@ -12,7 +12,8 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 
 - **1 na 1** do 3 goli albo 90 sekund, **3 na 3** i **5 na 5** z autami, rożnymi, spalonymi, faulami i karnymi (do wyłączenia w ustawieniach)
 - **Mapy**: Koloseum, Koloseum nocą, Zimowy obóz, Krater Etny, Port w Ostii, Katakumby
-- **Kariera**: od niewolnika do mistrza, szkoła gladiatorów, szybka drabinka
+- **Kariera**: ranking (od Brązu do Legendy Koloseum, ranga ustala poziom botów), od niewolnika do mistrza, szkoła gladiatorów, szybka drabinka
+- **Trening**: strzelanie bez rywali, opcjonalnie z bramkarzem i ruchomym manekinem (T: nowa piłka)
 - **Multiplayer**: stwórz pokój, wyślij znajomym link i wybierzcie w poczekalni drużyny: razem na boty albo przeciwko sobie
 
 ## Sterowanie
@@ -52,4 +53,5 @@ Gracze łączą się wprost (WebRTC przez PeerJS), a gdy router na to nie pozwal
 - Ciała i fryzury: MakeHuman (CC0)
 - Ruch: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, finansowana z NSF EIA-0196217
 - Dźwięki: CC0 oraz własne, wygenerowane kroki, piłka, ciosy, strzał i gwizdek
+- Muzyka w menu: własna kompozycja, brzmienia FluidR3 GM (MIT)
 - three.js i PeerJS (MIT), z jsDelivr
