@@ -1,0 +1,46 @@
+# Kopanina
+
+Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzucanie ludźmi. Działa w przeglądarce, bez instalacji.
+
+## Jak włączyć stronę
+
+1. W repozytorium wejdź w **Settings → Pages**.
+2. **Source**: Deploy from a branch, **Branch**: `main`, folder `/ (root)`, **Save**.
+3. Po minucie lub dwóch gra działa pod `https://kampickibeatz.github.io/footbox/`.
+
+## Tryby
+
+- **1 na 1** na małej arenie, **3 na 3** i **5 na 5** na całym koloseum
+- **Kariera**: od niewolnika do mistrza, szkoła gladiatorów, szybka drabinka
+- **Multiplayer**: stwórz pokój i wyślij znajomym kod albo link; wolne miejsca zajmują boty
+
+## Sterowanie
+
+| Klawisz | Działanie |
+| --- | --- |
+| W A S D, Shift | bieg, sprint |
+| Lewy przycisk | cios (przytrzymaj: mocny) |
+| Prawy przycisk | strzał, a bez piłki garda |
+| F | podanie albo „podaj do mnie!” |
+| Q, także z W A S D | triki: ruleta, przekładanka, siatka, zwód |
+| R | podbicie i żonglerka, na rywala: tęcza |
+| E | podnieś broń, chwyć kolegę albo rywala |
+| G | rzut bronią |
+| C, Spacja, V | wślizg, skok, zmiana widoku |
+
+Działa też na padzie i telefonie.
+
+## Sieć
+
+Gracze łączą się wprost (WebRTC przez PeerJS), a gdy router na to nie pozwala, przez publiczne przekaźniki MQTT. Idą tam tylko ksywka, wygląd postaci i stan gry. Własne serwery ustawisz w `window.KOPANINA_PEER` i `window.KOPANINA_MQTT`.
+
+## Uruchomienie lokalne
+
+`python3 -m http.server` w tym folderze i `http://localhost:8000`.
+
+## Źródła
+
+- Ciała i fryzury: MakeHuman (CC0)
+- Ruch: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, finansowana z NSF EIA-0196217
+- Dźwięki: CC0
+- three.js i PeerJS (MIT), z jsDelivr
