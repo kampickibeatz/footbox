@@ -24,6 +24,7 @@ button.go{background:var(--br);color:#2a1606;min-height:58px;font-size:21px;font
 #col p{color:var(--dim)}
 .scr{display:grid;gap:16px}.f{display:grid;gap:6px}.f>b,.f>label{font-size:15px;font-weight:600;color:var(--dim);display:flex;justify-content:space-between}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.seg button{min-height:44px;padding:0 4px}.seg button.on,.ch button.on,#tabs button.on{background:var(--ink);color:#2a1606}
+.map{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}.map button{padding:0;font-size:30px;line-height:1}.map figure{margin:0;position:relative;height:108px;border-radius:6px;overflow:hidden;background:var(--br2)}.map img{width:100%;height:100%;object-fit:cover;display:block}.map figcaption{position:absolute;inset:auto 0 0 0;padding:22px 12px 7px;display:grid;line-height:1.2;background:linear-gradient(transparent,rgba(20,12,8,.9))}.map b{font:900 20px Cinzel,Georgia,serif}.map span{font-size:14px;color:#ecdcc0}
 #modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#modes button{min-height:84px;display:grid;gap:2px;place-content:center;line-height:1.15}#modes b{font:900 26px Cinzel,Georgia,serif}#modes span{font-size:14px;font-weight:500}#modes button.on{background:var(--ink);color:#2a1606}
 #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#tabs button{padding:0 2px;font-size:16px}
 .ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.ch button{min-height:44px;padding:4px;font-size:15px;line-height:1.15}
@@ -34,6 +35,7 @@ input[type=text]{width:100%;min-height:48px;border:0;border-radius:6px;padding:0
 .keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;font-size:16px;align-items:center}
 kbd{font:700 14px/1 Barlow,sans-serif;background:var(--br2);border-radius:4px;padding:7px 8px;white-space:nowrap;justify-self:start}
 button.go2{min-height:58px;font-size:19px;font-weight:700;background:#6a3f16}button.go2:hover{background:#84521f}
+#lcode{font:900 26px Cinzel,Georgia,serif;color:var(--br);margin-left:6px;user-select:text;-webkit-user-select:text}#lcopy{font-size:15px;padding:0 12px}.team{display:grid;gap:5px;align-content:start;background:var(--br2);border-radius:6px;padding:10px;border-top:5px solid var(--a)}.team.t1{border-color:var(--b)}.team>b{font:900 19px Cinzel,Georgia,serif}.pl{display:flex;justify-content:space-between;gap:6px;background:var(--bg);border-radius:4px;padding:6px 9px;font-weight:700;font-size:16px}.pl i{font-style:normal;font-size:13px;font-weight:500;color:var(--dim)}.pl.me{outline:2px solid var(--br)}.pl.bot{color:var(--dim);font-weight:500}.team button{min-height:40px;font-size:15px;padding:0 4px;background:#6a3f16}.team button:disabled{background:transparent;cursor:default}#lrd.on{background:#6fae14}
 #car h2{font-size:25px}#car .seg button{font-size:15px;padding:0 2px}.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.cash b{color:var(--br)}.note{background:var(--br2);border-radius:6px;padding:10px 14px;color:var(--ink)!important}
 .card{display:grid;gap:4px;background:var(--br2);border-radius:6px;padding:14px;text-align:left;justify-items:start;font-weight:500;line-height:1.3}.card span{color:var(--dim)}.card b,.card h2{font:900 21px/1.15 Cinzel,Georgia,serif}.card em{font-style:normal;font-weight:700;color:var(--br)}.card.big{background:#6a3f16}
 .stat{display:grid;grid-template-columns:86px minmax(0,1fr) 112px;gap:10px;align-items:center}.stat.g{grid-template-columns:minmax(0,1fr) 170px}.stat span{display:grid}.stat small,.who span{font-size:14px;color:var(--dim);font-weight:500}.stat button{padding:0 6px;font-size:15px}
@@ -48,23 +50,28 @@ button.go2{min-height:58px;font-size:19px;font-weight:700;background:#6a3f16}but
 <main id="menu"><div id="col">
  <h1 id="ttl">Kopanina</h1>
  <section class="scr" data-s="main"><p>Piłka nożna gladiatorów. Bramki się liczą, reszta też jest dozwolona.</p>
-  <div id="modes"></div><div class="f"><b>Poziom rywali</b><div class="seg" id="s-lvl"></div></div><div class="f"><b>Broń</b><div class="seg" id="s-arms"></div></div>
+  <div id="modes"></div><div class="map"><button aria-label="Poprzednia mapa">‹</button><figure><img src="./img/kolo.webp" alt="" width="352" height="150"><figcaption><b></b><span></span></figcaption></figure><button aria-label="Następna mapa">›</button></div><div class="f"><b>Poziom rywali</b><div class="seg" id="s-lvl"></div></div><div class="f"><b>Broń</b><div class="seg" id="s-arms"></div></div>
   <button class="go" id="play" disabled>Ładuję arenę…</button>
   <div class="two"><button class="go2" data-go="career">Kariera</button><button class="go2" data-go="net">Multiplayer</button></div><div class="two"><button data-go="make">Kreator postaci</button><button data-go="keys">Sterowanie</button></div><button data-go="set">Ustawienia</button></section>
  <section class="scr" data-s="career" id="car" hidden></section>
+ <section class="scr" data-s="lob" hidden><div class="row"><span>Kod pokoju <b id="lcode"></b></span><button id="lcopy">Skopiuj link do pokoju</button></div>
+  <div class="two" id="lteams"></div><p id="linfo"></p>
+  <button class="go" id="lgo">Zaczynamy</button><button class="go" id="lrd">Jestem gotowy</button>
+  <div class="scr" id="lset"><div class="seg" id="lco"></div><div class="seg" id="lmode"></div><div class="map"><button aria-label="Poprzednia mapa">‹</button><figure><img src="./img/kolo.webp" alt="" width="352" height="150"><figcaption><b></b><span></span></figcaption></figure><button aria-label="Następna mapa">›</button></div><div class="f"><b>Poziom botów</b><div class="seg" id="l-lvl"></div></div><div class="seg" id="l-arms"></div></div>
+  <button id="lout">Wyjdź z pokoju</button></section>
  <section class="scr" data-s="net" hidden><p id="nst" role="status">Łączę z siecią…</p>
   <div class="f"><label for="nname">Imię na arenie</label><input type="text" id="nname" maxlength="14" placeholder="Jak na Ciebie wołają?"></div>
   <div class="f"><b>Rozmiar meczu w nowym pokoju</b><div class="seg" id="nmode"></div></div>
   <button class="go" id="nmake" disabled>Stwórz pokój</button>
   <div class="two"><input type="text" id="ncode" maxlength="80" placeholder="Kod pokoju" aria-label="Kod pokoju" autocomplete="off"><button id="njoin" disabled>Dołącz</button></div>
   <button id="nquick" disabled>Zagraj z kimkolwiek</button><button id="ncancel" hidden>Wyjdź z pokoju</button>
-  <p style="font-size:15px">Wolne miejsca zajmują boty. Możesz wejść w trakcie meczu.</p><button data-go="back">Wróć</button></section>
- <section class="scr" data-s="pause" hidden><button class="go" id="res">Gramy dalej</button><button id="copy" hidden>Skopiuj link do pokoju</button><button data-go="keys">Sterowanie</button><button data-go="set">Ustawienia</button><button id="out">Zakończ mecz</button></section>
+  <p style="font-size:15px">W poczekalni wybierzecie drużyny: razem albo przeciwko sobie. Wolne miejsca zajmują boty.</p><button data-go="back">Wróć</button></section>
+ <section class="scr" data-s="pause" hidden><button class="go" id="res">Gramy dalej</button><button id="copy" hidden>Skopiuj link do pokoju</button><button id="tolob" hidden>Wróćcie do poczekalni</button><button data-go="keys">Sterowanie</button><button data-go="set">Ustawienia</button><button id="out">Zakończ mecz</button></section>
  <section class="scr" data-s="make" hidden><div id="tabs"></div><div id="mk" class="scr"></div><div class="two"><button id="rnd">Losuj</button><button class="go" id="mkok" style="min-height:46px;font-size:18px">Gotowe</button></div></section>
  <section class="scr" data-s="keys" hidden><div class="keys">
   <kbd>Mysz</kbd><span>rozglądanie i celowanie</span><kbd>W A S D</kbd><span>bieg, z Shiftem sprint</span>
-  <kbd>Lewy przycisk</kbd><span>cios; przytrzymaj, żeby uderzyć mocno: patrz w górę na podbródkowy, w dół na korpus</span>
-  <kbd>Prawy przycisk</kbd><span>przy piłce strzał (dłużej = mocniej), bez piłki garda</span>
+  <kbd>Lewy przycisk</kbd><span>cios od razu po kliknięciu, klikaj w serii; przytrzymaj, a dołożysz mocny: patrz w górę na podbródkowy, w dół na korpus</span>
+  <kbd>Prawy przycisk</kbd><span>przy piłce strzał (dłużej = mocniej), bez piłki garda; zasłoń się w ostatniej chwili, a ogłuszysz rywala</span>
   <kbd>F</kbd><span>podanie, a bez piłki „podaj do mnie!”</span>
   <kbd>Q</kbd><span>trik: sam Q to ruleta, z A lub D przekładanka, z W siatka, z S zwód do tyłu</span>
   <kbd>R</kbd><span>podbij piłkę, potem w rytm żongluj; prawy przycisk to wolej albo główka. Biegnąc na rywala: tęcza nad głową</span>
@@ -83,11 +90,11 @@ button.go2{min-height:58px;font-size:19px;font-weight:700;background:#6a3f16}but
 #big{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:clamp(36px,7.4vw,92px);text-shadow:0 4px 26px rgba(20,8,0,.8);opacity:0;transition:opacity .25s}
 #sub{position:absolute;bottom:15%;left:0;right:0;text-align:center;font-size:20px;font-weight:700;text-shadow:0 2px 10px #000,0 0 3px #000;opacity:0;transition:opacity .25s}#big.on,#sub.on{opacity:1}
 #x{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px}#x circle{fill:none}
+#x{overflow:visible}#cb{position:absolute;left:calc(50% + 46px);top:calc(50% - 46px);font-size:26px;color:var(--br);text-shadow:0 2px 10px #000,0 0 3px #000;opacity:0;white-space:nowrap}#cb.on{animation:cb 1.3s ease-out}@keyframes cb{0%{opacity:1;transform:scale(1.5)}14%{transform:scale(1)}70%{opacity:1}100%{opacity:0}}
 #pr{position:absolute;left:50%;top:calc(50% + 34px);transform:translateX(-50%);font-weight:700;font-size:16px;white-space:nowrap;text-shadow:0 1px 6px #000,0 0 3px #000}
 #me{position:absolute;left:20px;bottom:18px;width:220px;font-weight:700;font-size:15px;text-shadow:0 1px 6px #000}
 .bar{height:12px;border-radius:3px;background:rgba(20,12,8,.8);overflow:hidden;margin:2px 0 6px}.bar i{display:block;height:100%;transform-origin:left}#hp{background:#d8213f}#st{background:var(--br)}
 #wp{position:absolute;left:20px;bottom:122px;width:220px;font-weight:700;font-size:20px;text-shadow:0 1px 6px #000}#wpd{background:var(--ink)}#wp .bar{height:7px}
-#rad{position:absolute;right:18px;bottom:18px;width:150px;height:150px}
 #ar{position:absolute;left:0;top:0;width:0;height:0;border:13px solid transparent;border-top:0;border-bottom:23px solid var(--br);margin:-11px -13px;filter:drop-shadow(0 2px 5px #000)}
 #hurt,#fade{position:absolute;inset:0}#hurt{background:radial-gradient(ellipse at center,transparent 46%,rgba(130,0,10,.8));opacity:0}#fade{background:#140b06;opacity:0}
 #pb{position:absolute;left:12px;top:12px;pointer-events:auto;background:var(--pan)}
@@ -96,15 +103,15 @@ button.go2{min-height:58px;font-size:19px;font-weight:700;background:#6a3f16}but
 #stick{position:absolute;left:20px;bottom:104px;width:140px;height:140px;border-radius:50%;background:rgba(29,18,12,.5);pointer-events:auto;touch-action:none}#nub{position:absolute;left:43px;top:43px;width:54px;height:54px;border-radius:50%;background:var(--ink);opacity:.85}
 #look{position:absolute;inset:0 0 0 42%;pointer-events:auto;touch-action:none}
 #btns{position:absolute;right:12px;bottom:16px;display:grid;grid-template-columns:repeat(3,66px);gap:8px;pointer-events:auto}#btns button{height:66px;border-radius:50%;padding:0;font-size:14px;background:rgba(29,18,12,.78);touch-action:none}#btns .r{background:var(--br);color:#2a1606}
-.coarse #rad{right:12px;bottom:auto;top:12px;width:100px;height:100px}.coarse #me{width:140px;font-size:14px;bottom:8px}.coarse #wp{width:140px;left:180px;bottom:20px;font-size:16px}@media(max-height:480px){#btns{grid-template-columns:repeat(3,58px);gap:6px}#btns button{height:58px;font-size:13px}}
+.coarse #me{width:140px;font-size:14px;bottom:8px}.coarse #wp{width:140px;left:180px;bottom:20px;font-size:16px}@media(max-height:480px){#btns{grid-template-columns:repeat(3,58px);gap:6px}#btns button{height:58px;font-size:13px}}
 @media(max-width:560px){#sb{top:64px;font-size:22px}#sb>*{padding:8px 10px;min-width:44px}#clk{font-size:15px;min-width:84px!important}#me{width:140px}}
 #end{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:rgba(20,12,8,.62);padding:16px}#end>div{background:var(--bg);border-radius:10px;padding:26px 28px;width:min(480px,100%);display:grid;gap:14px;max-height:100%;overflow:auto}
 #end h2{font-size:36px;color:var(--br)}#end table{border-collapse:collapse;width:100%}#end td{padding:6px 0;border-top:1px solid #4a3220;text-align:center;font-variant-numeric:tabular-nums}#end td:first-child{text-align:left}#end tr:first-child td{border:0;font-weight:700}
 </style>
 <div id="hud" hidden><div id="hurt"></div><div id="look" hidden></div><div id="ar"></div>
- <svg id="x" viewBox="0 0 46 46"><circle cx="23" cy="23" r="2.3" style="fill:#fff" stroke="#000" stroke-width="1"/><circle cx="23" cy="23" r="18" stroke="rgba(20,12,8,.55)" stroke-width="5" id="xb" visibility="hidden"/><circle cx="23" cy="23" r="18" stroke="#e0a548" stroke-width="4" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 23 23)" id="xc" visibility="hidden"/></svg>
+ <svg id="x" viewBox="0 0 46 46"><circle cx="23" cy="23" r="2.3" style="fill:#fff" stroke="#000" stroke-width="1"/><circle cx="23" cy="23" r="18" stroke="rgba(20,12,8,.55)" stroke-width="5" id="xb" visibility="hidden"/><circle cx="23" cy="23" r="18" stroke="#e0a548" stroke-width="4" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 23 23)" id="xc" visibility="hidden"/><path id="hm" d="M-14-14L-7-7M14-14L7-7M-14 14L-7 7M14 14L7 7" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none" style="opacity:0"/></svg><div id="cb" class="num"></div>
  <div id="pr"></div><div id="sb" class="num"><span id="s0">0</span><span id="clk">3:00</span><span id="s1">0</span></div><div id="big" class="num"></div><div id="sub" role="status"></div>
- <div id="me">Zdrowie<div class="bar"><i id="hp"></i></div>Kondycja<div class="bar"><i id="st"></i></div></div><div id="wp" hidden><b id="wpn"></b><div class="bar"><i id="wpd"></i></div></div><canvas id="rad" width="300" height="300"></canvas>
+ <div id="me">Zdrowie<div class="bar"><i id="hp"></i></div>Kondycja<div class="bar"><i id="st"></i></div></div><div id="wp" hidden><b id="wpn"></b><div class="bar"><i id="wpd"></i></div></div>
  <button id="pb">Pauza</button><div id="info"></div><div id="lock" hidden>Kliknij, żeby grać</div>
  <div id="touch" hidden><div id="stick"><div id="nub"></div></div><div id="btns"><button data-k="trick">Trik</button><button data-k="flick">Podbij</button><button data-k="throw">Rzuć</button><button data-k="grab">Chwyć</button><button data-k="slide">Wślizg</button><button data-k="jump">Skok</button><button data-k="pass">Podaj</button><button data-k="kick">Strzał</button><button data-k="punch" class="r">Cios</button></div></div><div id="fade"></div></div>
 <div id="end" hidden><div><h2 id="et"></h2><p id="ed"></p><table id="etab"></table><button class="go" id="again">Rewanż</button><button id="tomenu">Menu</button></div></div>

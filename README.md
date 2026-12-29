@@ -10,9 +10,10 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 
 ## Tryby
 
-- **1 na 1** na małej arenie, **3 na 3** i **5 na 5** na całym koloseum
+- **1 na 1** na małej arenie do 3 goli, **3 na 3** i **5 na 5** na całej mapie
+- **Mapy**: Koloseum, Koloseum nocą, Zimowy obóz, Krater Etny, Port w Ostii, Katakumby
 - **Kariera**: od niewolnika do mistrza, szkoła gladiatorów, szybka drabinka
-- **Multiplayer**: stwórz pokój i wyślij znajomym kod albo link; wolne miejsca zajmują boty
+- **Multiplayer**: stwórz pokój, wyślij znajomym link i wybierzcie w poczekalni drużyny: razem na boty albo przeciwko sobie
 
 ## Sterowanie
 
