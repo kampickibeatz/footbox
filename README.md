@@ -48,7 +48,7 @@ Każdy tryb ma własny zestaw map (`SETS` w `maps.js`), a „Losowa” kręci ko
 | G | rzut bronią |
 | C, Spacja, V | wślizg, skok, zmiana widoku |
 
-Bramkarza losuje się co rundę, także spośród graczy; nie może wyjść z pola karnego. Tryb „Wyścigi” to trzy okrążenia dookoła areny dla dziesięciu zawodników: płotki, laury dające przyspieszenie i bójki po drodze.
+Bramkarza losuje się co rundę, także spośród graczy. Broni w polu karnym, a biega po całym boisku. Tryb „Wyścigi” to trzy okrążenia dookoła areny dla dziesięciu zawodników: płotki, laury dające przyspieszenie i bójki po drodze.
 
 Broń sieczna odcina ręce i nogi, a zniszczona głowa wyłącza gracza do następnej rundy. Krew i odcinanie wyłączysz w ustawieniach.
 
