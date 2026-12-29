@@ -96,10 +96,11 @@ const FPH='uniform float uFP;',FPS='if(uFP>.5&&vRp.y>1.44&&abs(vRp.x)<.19||uFP>1
 /* ---- człowiek ---- */
 export async function preload(P){const s=SKINS[P.skin],t=s.t[P.sex?1:0],L=[load('body'),load('eyes'),load('lash'),load('brow'+(P.brow||1)),texReady('skin_'+t),texReady('eye'),texReady('lash'),texReady('brow'+(P.brow||1))];if(HL[P.hair])L.push(load('h_'+P.hair),texReady('h_'+P.hair));await Promise.all(L)}
 export function build(P,o={}){ // o.team: Color, o.lod
- const A=bin_('body'),w=morphW(P),reg=regions(A),p=shape(A,w),H={P,A};let g0=9;for(let i=1;i<p.length;i+=3)if(p[i]<g0)g0=p[i];const sc=(.94+P.tall*.13)*(P.sex?1.03:1);
+ const A=bin_('body'),w=morphW(P),reg=regions(A),p=shape(A,w),H={P,A};let g0=9;for(let i=1;i<p.length;i+=3)if(p[i]<g0)g0=p[i];const sc=(.94+P.tall*.13)*(P.sex?1.03:1)*(o.big||1);
  const fit=q=>{for(let i=0;i<q.length;i+=3){q[i]*=sc;q[i+1]=(q[i+1]-g0)*sc;q[i+2]*=sc}return q};fit(p);H.sc=sc;
  const j=A.h.j.map((v,i)=>{const q=v.slice();for(const k in w){const d=A.h.jd[k];if(d)for(let c=0;c<3;c++)q[c]+=d[i][c]*w[k]}return[q[0]*sc,(q[1]-g0)*sc,q[2]*sc]});H.j=j;H.names=A.h.bones;H.par=A.h.par;
  const root=H.root=new T.Group(),bones=A.h.bones.map((n,i)=>{const b=new T.Bone();b.name=n;return b});bones.forEach((b,i)=>{const q=A.h.par[i];if(q<0){b.position.set(...j[i]);root.add(b)}else{b.position.set(j[i][0]-j[q][0],j[i][1]-j[q][1],j[i][2]-j[q][2]);bones[q].add(b)}});H.bones=bones;H.b=Object.fromEntries(bones.map(b=>[b.name,b]));root.updateMatrixWorld(true);const skel=H.skel=new T.Skeleton(bones);
+ if(o.bulk){const nn=norms(A,p),J=k=>A.h.j[A.h.bones.indexOf(k)],hx_=Math.abs(J('handL')[0])-.03,sy=J('armL')[1];for(let i=0;i<A.n;i++){const x=Math.abs(A.p[i*3]),y=A.p[i*3+1];let m=ss(1.47,1.40,y)*ss(.10,.24,y)*ss(hx_+.02,hx_-.10,x);if(x>.17&&y>1.02)m*=1.15;if(y>1.18&&x>.05)m*=1.35;m*=1-.45*ss(1.18,1.06,y)*ss(.90,1.02,y);for(let c=0;c<3;c++)p[i*3+c]+=nn[i*3+c]*o.bulk*m*sc}}
  const n=norms(A,p),cav=cavity(A,p,n);H.p=p;const U=H.u=lampU(),team=o.team||new T.Color('#8fd400'),mats=H.mats=[],si=BA(exU(A,A.si),4),sw=BA(exU(A,A.sw),4,true),rp=BA(ex(A,A.p,3),3),uv=BA(A.uv,2);H.lods=[];
  const mesh=(g,m,par=root)=>{const s=new T.SkinnedMesh(g,m);s.castShadow=s.receiveShadow=true;s.frustumCulled=false;par.add(s);s.bind(skel,new T.Matrix4());mats.push(m);return s};
  // skóra
