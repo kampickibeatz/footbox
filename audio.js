@@ -1,5 +1,5 @@
 // Dźwięk: wyłącznie nagrania z folderu sounds/ (CC0, źródła w sounds/ZRODLA.md).
-const ONE=['gala0','gala1','gala2','blacha0','blacha1','blacha2','stuk','ladowanie','skok','salto','paliwo','start','syrena','wybuch','bas','gol-trybuny','ui-najazd','ui-klik','ui-wroc','ui-start','ui-kup','ui-zaloz','ui-nie','strzal','swist0','swist1','gwizdek','gwizdek3',...['krok-p','krok-s','krok-k'].flatMap(n=>[0,1,2,3].map(i=>n+i)),...['dotyk','kop','cios','hak','odbicie'].flatMap(n=>[0,1,2].map(i=>n+i))];
+const ONE=['gala0','gala1','gala2','blacha0','blacha1','blacha2','stuk','ladowanie','skok','salto','paliwo','start','syrena','wybuch','bas','gol-trybuny','ui-najazd','ui-zmiana','ui-klik','ui-wroc','ui-start','ui-kup','ui-zaloz','ui-nie','strzal','swist0','swist1','gwizdek','gwizdek3',...['krok-p','krok-s','krok-k'].flatMap(n=>[0,1,2,3].map(i=>n+i)),...['dotyk','kop','cios','hak','odbicie'].flatMap(n=>[0,1,2].map(i=>n+i))];
 const SETN={'krok-p':4,'krok-s':4,'krok-k':4,dotyk:3,kop:3,cios:3,hak:3,odbicie:3,swist:2},prev={};
 const LOOP={trybuny:4.2275};
 const raw={};for(const n of[...ONE,...Object.keys(LOOP)])raw[n]=fetch(new URL(`./sounds/${n}.mp3`,import.meta.url)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null);

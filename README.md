@@ -12,6 +12,9 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 
 - **1 na 1** do 3 goli albo 90 sekund, **3 na 3** i **5 na 5** z autami, rożnymi, spalonymi, faulami i karnymi (do wyłączenia w ustawieniach)
 - **Mapy**: Koloseum, Koloseum nocą, Zimowy obóz, Krater Etny, Port w Ostii, Katakumby
+- **Rzut kolegą**: bez piłki, gole zdobywa się wrzucając do bramki kolegów albo rywali
+- **Zbijak**: 5 na 5, dzbany i trójzęby, trafiony odpada, garda w ostatniej chwili łapie rzut, po 35 sekundach znika linia środkowa
+- **Chaos**: 3 na 3, co 30 sekund nowa zasada (niska grawitacja, wielka piłka, bez rąk, turbo nogi, lód, deszcz broni, żelazne pięści, gole razy dwa)
 - **Kariera**: ranking (od Brązu do Legendy Koloseum, ranga ustala poziom botów), od niewolnika do mistrza, szkoła gladiatorów, szybka drabinka
 - **Trening**: strzelanie bez rywali, opcjonalnie z bramkarzem i ruchomym manekinem (T: nowa piłka)
 - **Multiplayer**: stwórz pokój, wyślij znajomym link i wybierzcie w poczekalni drużyny: razem na boty albo przeciwko sobie
