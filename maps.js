@@ -3,6 +3,7 @@ import * as T from 'three';
 import {mergeGeometries as mg} from 'three/addons/utils/BufferGeometryUtils.js';
 import {beast} from './beasts.js';
 import {houses,trees,leafMat} from './miasto.js';
+import more,{hill} from './maps2.js';
 const V=T.Vector3,PI=Math.PI,{sin,cos,abs,max,min,hypot:hyp,sqrt,floor}=Math,C=(...a)=>new T.Color(...a);
 const lerp=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 let sd=7;const R=(a=1,b)=>{sd=(sd*16807)%2147483647;const u=sd/2147483647;return b===undefined?u*a:a+u*(b-a)},pk=a=>a[floor(R()*a.length)];
@@ -16,7 +17,13 @@ export const MAPS=[
  {id:'zima',n:'Zimowy obóz',d:'Śliski lód na środku',F:{...DF,hx:33,hz:20.5,rc:8,rp:1.6,mg:.8},ob:[...sym4(15,10.5,.75),...sym(0,14.5,.75)],ice:7.5,ice1:3.4},
  {id:'etna',n:'Krater Etny',d:'Lawa parzy i wyrzuca w górę',F:{...DF,hx:32.5,hz:21.5,rc:15,rp:2.4,mg:1},ob:[...sym(13,-11,1.15),...sym(6,15,1),...sym(13.5,9.5,2.3,{lava:1}),{x:0,z:-8.5,r:1.9,lava:1},{x:0,z:8.5,r:1.9,lava:1}]},
  {id:'port',n:'Port w Ostii',d:'Nabrzeże ze skrzyniami',F:{...DF,hx:33,hz:18,rc:2.5,rp:.35},ob:[...sym(12,-8.5,1.55),...sym(18,8,1.35),...sym(4.5,13,1.3)]},
- {id:'hypo',n:'Katakumby',d:'Kolumny w półmroku',F:{...DF,hx:31,hz:18.5,rc:2.5,rp:.4},ob:[...sym4(8,8.6,.95),...sym4(20,8.6,.95)]}];
+ {id:'hypo',n:'Katakumby',d:'Kolumny w półmroku',F:{...DF,hx:31,hz:18.5,rc:2.5,rp:.4},ob:[...sym4(8,8.6,.95),...sym4(20,8.6,.95)]},
+ {id:'oaza',n:'Oaza faraona',d:'Obeliski, sfinksy i piramidy',F:{...DF,hx:33,hz:19.5,rc:3,rp:.35},ob:[...sym4(14,10.5,.95),...sym(0,13.4,1.5)]},
+ {id:'olimp',n:'Olimp',d:'Marmur ponad chmurami',F:{...DF,hx:33,hz:20.5,rc:11,rp:1.4,mg:.8},ob:[...sym(11,-9.5,.95),...sym(16,8,.95),...sym(3,14.6,.85)]},
+ {id:'wyspa',n:'Wyspa rozbitków',d:'Plaża, palmy i skrzynie ze skarbem',F:{...DF,hx:32,hz:19.5,rc:9,rp:.5},ob:[...sym(10,10.5,1.2),...sym(18,-7,1.25),...sym(2,-13.6,1.15)]},
+ {id:'gaj',n:'Gaj druidów',d:'Jesienny las i wielkie muchomory',F:{...DF,hx:32,hz:20,rc:9,rp:1.5,mg:.8},ob:[...sym(12,-9.5,1),...sym(17,8.5,1.05),...sym(3,13.2,1)]},
+ {id:'cyrk',n:'Circus Maximus',d:'Tor rydwanów, 3 okrążenia',race:1,laps:3,F:{...DF,hx:66,hz:56,rc:5,rp:.35,tw:6,sx:24,sz:6.2,trk:(()=>{const L=[],X=24,Z=12.5;for(let i=-4;i<=4;i++)L.push([i*X/4,-Z]);for(let i=1;i<9;i++){const a=-PI/2+i/9*PI;L.push([X+cos(a)*Z,sin(a)*Z])}for(let i=4;i>=-4;i--)L.push([i*X/4,Z]);for(let i=1;i<9;i++){const a=PI/2+i/9*PI;L.push([-X+cos(a)*Z,sin(a)*Z])}return[...L.slice(4),...L.slice(0,4)]})(),hf:()=>0}},
+ {id:'szlak',n:'Szlak maratoński',d:'Kręta droga przez wzgórza, 2 okrążenia',race:1,laps:2,F:{...DF,hx:66,hz:56,rc:5,rp:.35,tw:4,tn:560,trk:[[0,-26],[14,-26],[28,-25],[40,-16],[38,-2],[26,3],[16,-6],[6,-12],[-4,-6],[0,6],[14,12],[30,13],[39,23],[26,30],[4,27],[-10,20],[-13,6],[-22,-2],[-30,8],[-28,22],[-37,29],[-45,14],[-42,-6],[-34,-21],[-14,-26]],hf:hill}}];
 export const byId=id=>MAPS.find(m=>m.id===id)||MAPS[0];
 
 export function Maps(R_,W,P,opt){ // opt: G3, birds, SAND
@@ -157,13 +164,14 @@ export function Maps(R_,W,P,opt){ // opt: G3, birds, SAND
   g.add(new T.Mesh(new T.SphereGeometry(300,16,10),new T.MeshBasicMaterial({color:C(1.4,1.25,1.0),side:T.BackSide,fog:false,depthWrite:false})));const sun=new V(-.16,.96,-.22);
   return{sun:['#ffe2b4',5.2],dir:sun.toArray(),hemi:['#a8957f','#8a6748',1.25],fill:.2,fog:['#2a1f17',30,420],ex:1.28,fC:[2.3,1.75,1.1],fA:[.20,.16,.13],fK:3.4,gA:[.085,.066,.05],gB:[.30,.245,.185],dust:'#8d7860',env:.7}}
  };
+ Object.assign(BUILD,more({R,pk,fb,ss,lerp,hh,NG,srgb,cv,mats,cap,uvw,box,cyl,rock,Bag,outline,sweep,mesh,inst,flames,light,fans,sky,land,drops,goalW,brazier,uT,W,opt}));
  // ---- przełączanie
  const tmp=new V,cam0=new T.PerspectiveCamera(30,1,.3,2600);cam0.position.set(0,300,0);cam0.lookAt(0,0,0);cam0.updateMatrixWorld();
  const setSun=d=>{tmp.set(...d).normalize();for(const[l,k]of[[W.sun,300],[W.sunM,300],[W.sunB,1500]]){l.position.copy(tmp).multiplyScalar(k);l.updateMatrixWorld()}W.sunDir.copy(tmp);W.SUN.copy(tmp)};
  function shadows(casters){const G=opt.G3,gv=G.visible,hid=[W.blob,W.fx.o,W.dust.o,...opt.extra()].map(o=>[o,o.visible]);hid.forEach(h=>h[0].visible=false);G.visible=false;casters.forEach(o=>{o.castShadow=true;if(o.isInstancedMesh){o.userData.fc=o.frustumCulled;o.frustumCulled=false}});W.sun.shadow.needsUpdate=W.sunB.shadow.needsUpdate=true;S.updateMatrixWorld(true);const t=new T.WebGLRenderTarget(4,4);R_.setRenderTarget(t);R_.render(S,cam0);R_.setRenderTarget(null);t.dispose();casters.forEach(o=>{o.castShadow=false;if(o.isInstancedMesh)o.frustumCulled=o.userData.fc});G.visible=gv;hid.forEach(h=>h[0].visible=h[1])}
  function envOf(id){if(W.envs[id])return W.envs[id];const G=opt.G3,gv=G.visible,hid=[W.blob,W.fx.o,W.dust.o,...opt.extra()].map(o=>[o,o.visible]);hid.forEach(h=>h[0].visible=false);G.visible=false;const pm=new T.PMREMGenerator(R_),e=pm.fromScene(S,.012,.5,2600,{size:256,position:new V(0,6,0)}).texture;G.visible=gv;hid.forEach(h=>h[0].visible=h[1]);return W.envs[id]=e}
  W.envs.kolo=S.environment;
- function use(id,big){const D=byId(id);id=D.id;if(id!==cur){for(const k in built)built[k].g.visible=false;const ar=id==='kolo'||id==='noc';arena.forEach(o=>o.visible=ar);W.sk.visible=id==='kolo'||id==='port';
+ function use(id,big){const D=byId(id);id=D.id;if(id!==cur){for(const k in built)built[k].g.visible=false;const ar=id==='kolo'||id==='noc';arena.forEach(o=>o.visible=ar);sands.forEach(o=>o.visible=!D.race);W.sk.visible=id==='kolo'||id==='port';
    if(id==='kolo'){W.sun.color.copy(day.sun);W.sun.intensity=day.si;setSun(day.dir.toArray());W.SUN.copy(day.S);W.hemi.color.copy(day.h[0]);W.hemi.groundColor.copy(day.h[1]);W.hemi.intensity=day.h[2];W.fill.intensity=day.f;S.fog.color.copy(day.fog[0]);S.fog.near=day.fog[1];S.fog.far=day.fog[2];R_.toneMappingExposure=day.ex;const U=P.fog.uniforms;U.fC.value.setRGB(1.9,1.28,.74);U.fA.value.setRGB(.3,.33,.4);U.fK.value=1;U.heat.value=.4;W.gnd.gK.value=0;opt.SAND.copy(day.sand);shadows(W.casters);S.environment=W.envs.kolo;S.environmentIntensity=.95}
    else{let B=built[id];if(!B){sd=id.length*7919+id.charCodeAt(0)*31;const o=new T.Group,g=new T.Group;o.add(g);if(id!=='noc'||1){g.scale.setScalar(3);g.rotation.y=-PI/2}const st=BUILD[id](g,D);const cs=[];g.traverse(q=>{if(q.isMesh&&q.castShadow)cs.push(q)});S.add(o);B=built[id]={g:o,in:g,st,cs}}B.g.visible=true;const s=B.st,U=P.fog.uniforms;W.sun.color.set(s.sun[0]);W.sun.intensity=s.sun[1];setSun(s.dir);W.hemi.color.set(s.hemi[0]);W.hemi.groundColor.set(s.hemi[1]);W.hemi.intensity=s.hemi[2];W.fill.intensity=s.fill;S.fog.color.set(s.fog[0]);S.fog.near=s.fog[1];S.fog.far=s.fog[2];R_.toneMappingExposure=s.ex;U.fC.value.setRGB(...s.fC);U.fA.value.setRGB(...s.fA);U.fK.value=s.fK;U.heat.value=id==='etna'?.7:0;W.gnd.gK.value=s.gA?1:0;if(s.gA){W.gnd.gA.value.setRGB(...s.gA);W.gnd.gB.value.setRGB(...s.gB)}opt.SAND.set(s.dust||'#b98f5c');S.environmentIntensity=s.env;const ob=B.in.userData.ob;if(ob)ob.visible=true;shadows(id==='noc'?W.casters:B.cs);S.environment=envOf(id)}
    cur=id}
