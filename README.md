@@ -23,11 +23,13 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 | Lewy przycisk | cios (przytrzymaj: mocny) |
 | Prawy przycisk | strzał, a bez piłki garda |
 | F | podanie albo „podaj do mnie!” |
-| Q, także z W A S D | triki: ruleta, przekładanka, siatka, zwód |
+| Q / E jako bramkarz | rzut w lewo / w prawo po piłkę |
 | R | podbicie i żonglerka, na rywala: tęcza |
 | E | podnieś broń, chwyć kolegę albo rywala |
 | G | rzut bronią |
 | C, Spacja, V | wślizg, skok, zmiana widoku |
+
+Bramkarza losuje się co rundę, także spośród graczy; nie może wyjść z pola karnego. Tryb „Wyścigi” to trzy okrążenia dookoła areny dla dziesięciu zawodników: płotki, laury dające przyspieszenie i bójki po drodze.
 
 Broń sieczna odcina ręce i nogi, a zniszczona głowa wyłącza gracza do następnej rundy. Krew i odcinanie wyłączysz w ustawieniach.
 
