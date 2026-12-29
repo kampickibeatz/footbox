@@ -10,7 +10,7 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 
 ## Tryby
 
-- **1 na 1** na małej arenie do 3 goli, **3 na 3** i **5 na 5** na całej mapie
+- **1 na 1** do 3 goli albo 90 sekund, **3 na 3** i **5 na 5** z autami, rożnymi, spalonymi, faulami i karnymi (do wyłączenia w ustawieniach)
 - **Mapy**: Koloseum, Koloseum nocą, Zimowy obóz, Krater Etny, Port w Ostii, Katakumby
 - **Kariera**: od niewolnika do mistrza, szkoła gladiatorów, szybka drabinka
 - **Multiplayer**: stwórz pokój, wyślij znajomym link i wybierzcie w poczekalni drużyny: razem na boty albo przeciwko sobie
@@ -29,6 +29,8 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 | G | rzut bronią |
 | C, Spacja, V | wślizg, skok, zmiana widoku |
 
+Broń sieczna odcina ręce i nogi, a zniszczona głowa wyłącza gracza do następnej rundy. Krew i odcinanie wyłączysz w ustawieniach.
+
 Działa też na padzie i telefonie.
 
 ## Sieć
@@ -43,5 +45,5 @@ Gracze łączą się wprost (WebRTC przez PeerJS), a gdy router na to nie pozwal
 
 - Ciała i fryzury: MakeHuman (CC0)
 - Ruch: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, finansowana z NSF EIA-0196217
-- Dźwięki: CC0
+- Dźwięki: CC0 oraz własne, wygenerowane kroki, piłka, ciosy, strzał i gwizdek
 - three.js i PeerJS (MIT), z jsDelivr

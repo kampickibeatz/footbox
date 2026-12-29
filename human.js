@@ -91,7 +91,7 @@ void gear(float id,vec3 l,vec3 p,float sd){float n=n3(p*60.),f=n3(p*240.),e=smoo
 `;
 const U4=()=>Array.from({length:8},()=>new T.Vector4(0,0,0,0));
 const lampU=()=>({uW:{value:U4()},uWk:{value:new Float32Array(8)},uDirt:{value:0},uFl:{value:0},uFP:{value:0}});
-const FPH='uniform float uFP;',FPS='if(uFP>.5&&vRp.y>1.44&&abs(vRp.x)<.19)discard;';
+const FPH='uniform float uFP;',FPS='if(uFP>.5&&vRp.y>1.44&&abs(vRp.x)<.19||uFP>1.5&&vRp.y>.86&&abs(vRp.x)<.26)discard;';
 
 /* ---- człowiek ---- */
 export async function preload(P){const s=SKINS[P.skin],t=s.t[P.sex?1:0],L=[load('body'),load('eyes'),load('lash'),load('brow'+(P.brow||1)),texReady('skin_'+t),texReady('eye'),texReady('lash'),texReady('brow'+(P.brow||1))];if(HL[P.hair])L.push(load('h_'+P.hair),texReady('h_'+P.hair));await Promise.all(L)}
