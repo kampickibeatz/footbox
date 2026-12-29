@@ -44,7 +44,7 @@ const BA=(a,k,n)=>new T.BufferAttribute(a,k,n);
 
 const NOISE=`float h3(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
-vec3 bump(vec3 n,float h,vec3 vp){vec3 sx=dFdx(vp),sy=dFdy(vp),r1=cross(sy,n),r2=cross(n,sx);float d=dot(sx,r1),lx=length(sx)*.9,ly=length(sy)*.9;vec3 g=sign(d)*(clamp(dFdx(h),-lx,lx)*r1+clamp(dFdy(h),-ly,ly)*r2);return normalize(abs(d)*n-g);}
+vec3 bump(vec3 n,float h,vec3 vp){vec3 sx=dFdx(vp),sy=dFdy(vp),r1=cross(sy,n),r2=cross(n,sx);float d=dot(sx,r1),lx=length(sx)*.9,ly=length(sy)*.9;vec3 g=sign(d)*(clamp(dFdx(h),-lx,lx)*r1+clamp(dFdy(h),-ly,ly)*r2);vec3 q=abs(d)*n-g;float l=dot(q,q);return l>1e-20?q*inversesqrt(l):n;}
 `;
 // wspólny kod ran, brudu i krwi
 const WND=`uniform vec4 uW[8];uniform float uWk[8];uniform float uDirt,uFl;
@@ -111,8 +111,8 @@ void gear(float id,vec3 l,vec3 p,float sd){float n=n3(p*60.),f=n3(p*240.),e=smoo
  cG*=mix(.45,1.,e);}
 `;
 const U4=()=>Array.from({length:8},()=>new T.Vector4(0,0,0,0));
-const lampU=()=>({uW:{value:U4()},uWk:{value:new Float32Array(8)},uDirt:{value:0},uFl:{value:0},uFP:{value:0}});
-const FPH='uniform float uFP;',FPS='if(uFP>.5&&vRp.y>1.44&&abs(vRp.x)<.19||uFP>1.5&&vRp.y>.86&&abs(vRp.x)<.26)discard;';
+const lampU=()=>({uW:{value:U4()},uWk:{value:new Float32Array(8)},uDirt:{value:0},uFl:{value:0},uFP:{value:0},uFY:{value:9}});
+const FPH='uniform float uFP,uFY;',FPS='if(uFP>.5&&vRp.y>1.44&&abs(vRp.x)<.19||uFP>.5&&vRp.y>uFY&&abs(vRp.x)<.385||uFP>1.5&&vRp.y>.86&&abs(vRp.x)<.26)discard;';
 
 /* ---- człowiek ---- */
 export async function preload(P){const s=SKINS[P.skin],t=s.t[P.sex?1:0],L=[load('body'),load('eyes'),load('lash'),load('brow'+(P.brow||1)),texReady('skin_'+t),texReady('eye'),texReady('lash'),texReady('brow'+(P.brow||1))];if(HL[P.hair])L.push(load('h_'+P.hair),texReady('h_'+P.hair));await Promise.all(L)}

@@ -1,5 +1,5 @@
 // Akcesoria: katalog, zapis szafki, poziomy, monety, sklep dnia i skrzynka po meczu. Monety są wyłącznie z grania.
-export const RAR=[{n:'Zwykły',c:'#9a9184',p:200},{n:'Niepospolity',c:'#5f9a2c',p:400},{n:'Rzadki',c:'#2f78c4',p:700},{n:'Epicki',c:'#8c3fc0',p:1200},{n:'Legendarny',c:'#e08a1e',p:2000}];
+export const RAR=[{n:'Zwykły',c:'#9a9184',p:300},{n:'Niepospolity',c:'#5f9a2c',p:650},{n:'Rzadki',c:'#2f78c4',p:1200},{n:'Epicki',c:'#8c3fc0',p:2100},{n:'Legendarny',c:'#e08a1e',p:3600}];
 export const KIND_={hat:'Czapki',top:'Na ciało',leg:'Spodnie',shoe:'Buty',emo:'Radość po golu',trail:'Ślad piłki',shot:'Naładowany strzał',arm:'Skórka broni'};
 export const ONE={hat:'Czapka',top:'Ubranie',leg:'Spodnie',shoe:'Buty',emo:'Radość po golu',trail:'Ślad piłki',shot:'Naładowany strzał',arm:'Skórka broni'};
 // p: [wzór, kolor a, kolor b, metal]; f: krój
@@ -21,18 +21,18 @@ export function randomCos(q=.35){const o={};for(const k of KS)if(Math.random()<q
 
 /* ---- szafka gracza ---- */
 const KEY='kopanina-szafka';
-export const S={xp:0,coins:600,own:[],eq:{},st:{m:0,w:0,g:0,ko:0,mvp:0,h:0,r:0,rw:0,box:0},opened:0};
+export const S={xp:0,coins:300,own:[],eq:{},st:{m:0,w:0,g:0,ko:0,mvp:0,h:0,r:0,rw:0,box:0},opened:0};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['xp','coins','opened'])if(Number.isFinite(j[k]))S[k]=Math.max(0,Math.floor(j[k]));if(Array.isArray(j.own))S.own=j.own.filter(i=>BY[i]);S.eq=cleanCos(j.eq);Object.assign(S.st,j.st||{})}catch{}
 export const has=id=>!!BY[id]?.free||S.own.includes(id);
 for(const k in S.eq)if(!has(S.eq[k]))delete S.eq[k];
 export const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 export const need=l=>300+l*60; // tyle doświadczenia dzieli poziom l od następnego
 export const level=(x=S.xp)=>{let l=1;while(x>=need(l)&&l<999){x-=need(l);l++}return{l,x,n:need(l)}};
-export function addXp(n){const a=level().l;S.xp+=Math.round(n);const b=level().l;let c=0;for(let l=a+1;l<=b;l++)c+=l%5?150:500;S.coins+=c;keep();return{up:b-a,coins:c,l:b}}
+export function addXp(n){const a=level().l;S.xp+=Math.round(n);const b=level().l;let c=0;for(let l=a+1;l<=b;l++)c+=l%5?80:300;S.coins+=c;keep();return{up:b-a,coins:c,l:b}}
 export function buy(id){const i=BY[id];if(!i||has(id)||S.coins<price(i))return false;S.coins-=price(i);S.own.push(id);keep();return true}
 /* ---- sklep dnia: ten sam dla wszystkich, zmienia się o północy ---- */
 const rng=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
 export function shop(d=new Date){const R=rng((d.getFullYear()*372+d.getMonth()*31+d.getDate())*2654435761>>>0);for(let i=0;i<5;i++)R();const P=ITEMS.filter(i=>!i.free),take=(f,n)=>{const L=[];let g=0;while(L.length<n&&g++<900){const i=P[R()*P.length|0];if(f(i)&&!used.has(i.id)&&L.filter(q=>q.k===i.k).length<(n>4?2:1)){used.add(i.id);L.push(i)}}return L},used=new Set;return{top:take(i=>i.r>=3,2).concat(take(i=>i.r===2,2)),day:take(i=>i.r<=2,8)}}
 export const left=()=>{const d=new Date,e=new Date(d);e.setHours(24,0,0,0);return Math.max(0,Math.floor((e-d)/1000))};
 /* ---- skrzynka po meczu ---- */
-export function openBox(win){S.opened++;S.st.box=(S.st.box||0)+1;const x=Math.random(),lucky=S.opened<=2||x<(win?.5:.36);if(lucky){const w=[44,29,17,7.5,2.5],q=Math.random()*100;let r=0,a=0;for(;r<4;r++){a+=w[r];if(q<a)break}const L=ITEMS.filter(i=>!i.free&&i.r===r);const i=L[Math.random()*L.length|0];if(has(i.id)){const c=Math.round(price(i)*.35/10)*10;S.coins+=c;keep();return{i,dup:c}}S.own.push(i.id);keep();return{i}}const c=[60,80,100,120,150,200,300][Math.random()*7|0]+(win?40:0);S.coins+=c;keep();return{coins:c}}
+export function openBox(){S.opened++;S.st.box=(S.st.box||0)+1;const w=[40,30,19,8.5,2.5],q=Math.random()*100;let r=0,a=0;for(;r<4;r++){a+=w[r];if(q<a)break}const A=ITEMS.filter(i=>!i.free&&i.r===r),N=A.filter(i=>!has(i.id)),L=N.length&&Math.random()<.7?N:A,i=L[Math.random()*L.length|0];if(has(i.id)){const c=Math.round(price(i)*.2/10)*10;S.coins+=c;keep();return{i,dup:c}}S.own.push(i.id);keep();return{i}}

@@ -1,4 +1,4 @@
-# Kopanina
+# Footbox
 
 Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzucanie ludźmi. Działa w przeglądarce, bez instalacji.
 
@@ -23,7 +23,8 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 | Lewy przycisk | cios (przytrzymaj: mocny) |
 | Prawy przycisk | strzał, a bez piłki garda |
 | F | podanie albo „podaj do mnie!” |
-| Q / E jako bramkarz | rzut w lewo / w prawo po piłkę, a gdy patrzysz na broń: podniesienie |
+| Q, także z W A S D | sztuczki z piłką |
+| lewy przycisk jako bramkarz | obrona, z A lub D rzut w wybraną stronę |
 | B | radość wybrana w szafce |
 | R | podbicie i żonglerka, na rywala: tęcza |
 | E | podnieś broń, chwyć kolegę albo rywala |
