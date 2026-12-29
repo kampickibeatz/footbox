@@ -23,7 +23,8 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 | Lewy przycisk | cios (przytrzymaj: mocny) |
 | Prawy przycisk | strzał, a bez piłki garda |
 | F | podanie albo „podaj do mnie!” |
-| Q / E jako bramkarz | rzut w lewo / w prawo po piłkę |
+| Q / E jako bramkarz | rzut w lewo / w prawo po piłkę, a gdy patrzysz na broń: podniesienie |
+| B | radość wybrana w szafce |
 | R | podbicie i żonglerka, na rywala: tęcza |
 | E | podnieś broń, chwyć kolegę albo rywala |
 | G | rzut bronią |
@@ -34,6 +35,8 @@ Bramkarza losuje się co rundę, także spośród graczy; nie może wyjść z po
 Broń sieczna odcina ręce i nogi, a zniszczona głowa wyłącza gracza do następnej rundy. Krew i odcinanie wyłączysz w ustawieniach.
 
 Działa też na padzie i telefonie.
+
+Wszystkie klawisze zmienisz w Ustawieniach. Za mecze dostajesz doświadczenie, monety i skrzynkę; monety wydajesz w sklepie, którego oferta zmienia się o północy. Zapis (poziom, monety, szafka) leży w przeglądarce.
 
 ## Sieć
 

@@ -1,5 +1,6 @@
 // Ruch: nagrania z żywych ludzi (CMU mocap) mieszane warstwami, IK rąk, sprężyny na ciosy i ragdoll.
 import * as T from 'three';
+import {EMO} from './emotes.js';
 const V=T.Vector3,Q=T.Quaternion,PI=Math.PI;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k,smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const eu=new T.Euler();let C=null,UB=null,NU=0,IU={};
@@ -18,7 +19,9 @@ let MU=null;const upper=()=>MU||(MU=Float32Array.from(UB,n=>/^(spine|chest|clav|
 export class Rig{
  constructor(H){this.H=H;this.B=UB.map(n=>H.b[n]);this.pose=new Pose;this.a=new Pose;this.b=new Pose;this.from=new Pose;this.ft=0;this.fd=0;this.ph=Math.random();this.act=null;this.up=null;this.hy=0;this.spd=0;this.back=0;this.it=Math.random()*9;this.k=H.j[0][1]/H.A.h.j[0][1];
   this.fight=0;this.guard=0;this.sp={x:0,z:0,vx:0,vz:0,y:0,vy:0};this.hd={x:0,y:0,z:0,vx:0,vy:0,vz:0};this.lean={x:0,z:0};this.look=new V;this.lookW=0;this.crouch=0;this.arm={L:{w:0,t:new V},R:{w:0,t:new V}};this.rag=null;this.foot=0;
-  const j=n=>new V(...H.j[H.names.indexOf(n)]);this.r={};for(const s of'LR'){const a=j('arm'+s),e=j('fore'+s),h=j('hand'+s),t=j('f31'+s);this.r[s]={u:e.clone().sub(a),f:h.clone().sub(e),lu:e.distanceTo(a),lf:h.distanceTo(e),lh:t.distanceTo(h)+.02}}}
+  const j=n=>new V(...H.j[H.names.indexOf(n)]);this.r={};for(const s of'LR'){const a=j('arm'+s),e=j('fore'+s),h=j('hand'+s),t=j('f31'+s);this.r[s]={u:e.clone().sub(a),f:h.clone().sub(e),lu:e.distanceTo(a),lf:h.distanceTo(e),lh:t.distanceTo(h)+.02}}
+  this.lg={};for(const s of'LR'){const a=j('thigh'+s),e=j('shin'+s),h=j('foot'+s);this.lg[s]={u:e.clone().sub(a),f:h.clone().sub(e),o:a.clone().sub(j('hips')),a:h.y}}this.hy0=j('hips').y;this.emo=null}
+ emote(id,loop){if(!EMO[id])return 0;this.emo={id,t:0,w:0,loop,turn:0};return EMO[id].d}
  fade(d=.15){this.from.copy(this.pose);this.ft=0;this.fd=d}
  play(n,o={}){const c=C[n];this.fade(o.fade??.12);this.act={c,t:o.t0||0,r:o.rate||1,end:o.end??c.d,cb:o.cb,ct:o.contact,out:o.out??.18,hold:o.hold,h:o.heading||0};return this.act}
  playUp(n,o={}){const c=C[n];this.up={c,t:0,r:o.rate||1,in:o.in??.05,out:o.out??.16,side:o.side||n.slice(-1),aim:o.aim||null,done:false,w:0,ext:0};return this.up}
@@ -56,6 +59,13 @@ export class Rig{
   if(s.crawl>.01){const w=s.crawl,ri=s.rise||0,tq=(o,x,z=0)=>o.quaternion.slerp(q0.setFromEuler(eu.set(x,0,z)),w);b.hips.position.y=lerp(b.hips.position.y,.17*this.k,w);tq(b.hips,1.42-.5*ri);tq(b.spine,-.22-.3*ri);tq(b.chest,-.34-.22*ri);tq(b.neck,-.42+.3*ri);tq(b.thighL,.08+.5*ri,.10);tq(b.thighR,.08+.5*ri,-.10)}
   if(s.hop){const g=s.hop.h,m=s.hop.m,o=m==='L'?'R':'L',d=1-g,tq=(q,x,z=0,w=.9)=>q.quaternion.slerp(q0.setFromEuler(eu.set(x,0,z)),w);b.hips.position.y=(b.hips.position.y*.985)+(.17*g-.07*d)*this.k;tq(b['thigh'+o],-.42*d-.05,o==='L'?-.07:.07);tq(b['shin'+o],.80*d+.06);tq(b['foot'+o],-.36*d+.45*g);tq(b['thigh'+m],-.55+.25*g);pre(b.spine,X,.14+.10*d)}
   if(s.dive){const w=smooth(s.dive.w),d=s.dive.d;b.hips.quaternion.slerp(q0.setFromEuler(eu.set(.05,0,-d*1.38)),w);b.hips.position.y=lerp(b.hips.position.y,b.hips.position.y*.62+s.dive.y,w)}
+  // radość po golu
+  if(this.emo){const e=this.emo,E=EMO[e.id];e.t+=dt;if(e.loop&&e.t>E.d)e.t-=E.d;const w=e.w=smooth(e.t/(E.free&&e.id!=='salto'?.05:.24))*(e.loop?1:smooth((E.d-e.t)/.28));if(e.t>=E.d&&!e.loop)this.emo=null;else{const o=E.f(e.t),k=this.k,sl=(q,x,y,z)=>q.quaternion.slerp(q0.setFromEuler(eu.set(x,y,z,'XYZ')),w);e.slide=o.slide||o.go||0;
+   const h=o.hip||[0,0,0];const qh=new Q().setFromEuler(eu.set(h[0],0,h[2],'XYZ'));const qy=new Q().setFromAxisAngle(UP,o.turn||0);if(!o.run||o.hip)b.hips.quaternion.slerp(q0.copy(qy).multiply(qh),w);const s_=o.sp||[0,0,0],hd=o.hd||[0,0,0];sl(b.spine,s_[0]*.6,s_[1]*.6,s_[2]*.6);sl(b.chest,s_[0]*.4,s_[1]*.4,s_[2]*.4);sl(b.neck,hd[0]*.4,hd[1]*.4,hd[2]);sl(b.head,hd[0]*.6,hd[1]*.6,0);
+   const lim=(U,Lw,rs,d,sg)=>{const r=v0.copy(rs.u).normalize(),q=new Q().setFromUnitVectors(r,v1.set(d[0]*sg,d[1],d[2]).normalize());const l=v2.set(d[3]*sg,d[4],d[5]).normalize().applyQuaternion(q2.copy(q).invert()),qf=new Q().setFromUnitVectors(v3.copy(rs.f).normalize(),l);U.quaternion.slerp(q,w);Lw.quaternion.slerp(qf,w);return[q,qf]};
+   if(o.L)for(const e_ of'LR'){const sg=e_==='L'?1:-1;b['clav'+e_].quaternion.slerp(q0.identity(),w);lim(b['arm'+e_],b['fore'+e_],this.r[e_],e_==='R'&&o.R||o.L,sg);b['hand'+e_].quaternion.slerp(q0.identity(),w)}
+   if(!o.run){let mn=9;for(const e_ of'LR'){const sg=e_==='L'?1:-1,g=this.lg[e_],d=e_==='R'?(o.lR||o.lL):o.lL,[q,qf]=lim(b['thigh'+e_],b['shin'+e_],g,d||[.10,-1,.05,.02,-1,-.05],sg),t=q.clone().multiply(qf);const v=g.o.clone().add(g.u.clone().applyQuaternion(q)).add(g.f.clone().applyQuaternion(t)).applyQuaternion(qh);mn=Math.min(mn,v.y);const ft=b['foot'+e_];if(E.free)ft.quaternion.slerp(q0.setFromEuler(eu.set(.5,0,0)),w);else ft.quaternion.slerp(q0.copy(qh).multiply(t).invert(),w)}
+    const y=o.h!==undefined?o.h*this.hy0/.947:-mn+this.lg.L.a+(o.y||0);b.hips.position.y=lerp(b.hips.position.y,y,w)}else if(o.y)b.hips.position.y+=o.y*w}}
   pre(b.spine,X,S.x*.5);pre(b.spine,Z,S.z*.5);pre(b.spine,UP,S.y*.5);pre(b.chest,X,S.x*.6);pre(b.chest,Z,S.z*.6);pre(b.chest,UP,S.y*.6);if(s.pitch){pre(b.spine,X,-s.pitch*.25);pre(b.chest,X,-s.pitch*.2)}
   pre(b.head,X,D.x);pre(b.head,UP,D.y);pre(b.head,Z,D.z);pre(b.neck,X,D.x*.5);pre(b.neck,Z,D.z*.5);
   this.H.root.updateMatrixWorld(true);
@@ -80,7 +90,7 @@ export class Rig{
  hit(dx,dz,up,head,k){const f=dz,r=dx;if(head){this.hd.vx+=-f*9*k*(up?1.6:1);this.hd.vz+=-r*-7*k;this.hd.vy+=r*9*k;this.sp.vx+=-f*3.2*k;this.sp.vy+=r*3*k}else{this.sp.vx+=f*(-5)*k*-1;this.sp.vz+=r*-4*k*-1;this.hd.vx+=4*k}}
 
  /* ---- ragdoll ---- */
- startRag(vel,ground,o={}){const b=this.H.b,g=n=>b[n].getWorldPosition(new V),K=this.scl();const nm=['hips','chest','head','armL','foreL','handL','armR','foreR','handR','thighL','shinL','footL','thighR','shinR','footR'],P=nm.map(n=>g(n));{const u=new V(0,.19,0).applyQuaternion(b.head.getWorldQuaternion(q0)).multiplyScalar(K);P[2].add(u)}P[1].copy(g('neck')).lerp(g('chest'),.25);
+ startRag(vel,ground,o={}){this.emo=null;const b=this.H.b,g=n=>b[n].getWorldPosition(new V),K=this.scl();const nm=['hips','chest','head','armL','foreL','handL','armR','foreR','handR','thighL','shinL','footL','thighR','shinR','footR'],P=nm.map(n=>g(n));{const u=new V(0,.19,0).applyQuaternion(b.head.getWorldQuaternion(q0)).multiplyScalar(K);P[2].add(u)}P[1].copy(g('neck')).lerp(g('chest'),.25);
   const R=this.rag={p:P,o:P.map(p=>p.clone()),K,g:ground,pin:null,rad:[.13,.13,.115,.07,.055,.05,.07,.055,.05,.09,.065,.055,.09,.065,.055].map(v=>v*K),im:[1,1,1.3,1.4,2,2.4,1.4,2,2.4,1.1,1.6,2.2,1.1,1.6,2.2],c:[],t:0,still:0};
   const add=(a,e,k=1)=>R.c.push([a,e,P[a].distanceTo(P[e]),k]);for(const[a,e]of[[3,4],[4,5],[6,7],[7,8],[9,10],[10,11],[12,13],[13,14]])add(a,e);for(const[a,e]of[[0,1],[1,2],[1,3],[1,6],[3,6],[0,9],[0,12],[9,12],[3,9],[6,12],[3,12],[6,9],[2,3],[2,6],[0,3],[0,6],[1,9],[1,12]])add(a,e,.9);
   // długości z postaci spoczynkowej, nie z chwilowej pozy

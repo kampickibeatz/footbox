@@ -34,3 +34,21 @@ export function attach(H,k,g){const D=WP[k],s=D.shield?'L':'R',J=n=>new T.Vector
  if(D.shield){const up=J('hand').sub(fo).normalize(),out=z.clone().negate();m4.makeBasis(new T.Vector3().crossVectors(out,up).normalize(),out,up);g.quaternion.setFromRotationMatrix(m4);g.position.copy(f3).sub(h).multiplyScalar(.1).addScaledVector(out,.055*H.sc).addScaledVector(up,-.08)}
  else{const ax=x.clone().applyAxisAngle(z.clone(),0),dir=x.clone().multiplyScalar(Math.cos(D.tilt)).addScaledVector(y,Math.sin(D.tilt)).normalize(),n=z.clone().addScaledVector(dir,-z.dot(dir)).normalize();m4.makeBasis(new T.Vector3().crossVectors(dir,n),dir,n);g.quaternion.setFromRotationMatrix(m4);g.position.copy(f3).sub(h).multiplyScalar(.86).addScaledVector(z,.034*H.sc);if(D.jug)g.position.addScaledVector(z,.06)}
  H.b['hand'+s].add(g);g.scale.setScalar(H.sc)}
+
+/* ---- skórki: ten sam kształt, inne materiały ---- */
+const cvT=(f,w=128,h=128)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;return t};
+// wzór liczony z położenia, bo ostrza nie mają współrzędnych tekstury
+const pos=(m,code,key)=>{m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vO;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;');s.fragmentShader='varying vec3 vO;float hh(vec3 p){p=fract(p*.3183+vec3(.71,.11,.42));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float nn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}\n'+s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+code)};m.customProgramCacheKey=()=>'sk'+key;return m};
+const SK={
+ braz:()=>[S('#a9713a',.34,1),S('#5d7d5c',.6,.6),S('#3a2618',.8,0)],
+ kosc:()=>[S('#e4d9bd',.55,0),S('#8f7448',.6,.2),S('#6b5a44',.85,0)],
+ mieta:()=>[pos(S('#5fae94',.5,.7),'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.17,.07),smoothstep(.5,.72,nn(vO*46.)));','mi'),S('#c08a45',.3,1),S('#22403a',.7,0)],
+ roz:()=>[S('#f3a3bd',.12,.15,{emissive:'#6a1838',emissiveIntensity:.35}),S('#f2d6a0',.2,1),S('#f0e6e2',.6,0)],
+ obsydian:()=>[S('#0c0b12',.06,.4),S('#6b1f9a',.25,.8,{emissive:'#3a0a66',emissiveIntensity:.8}),S('#17141a',.5,0)],
+ tygrys:()=>[pos(S('#e58a22',.45,.35),'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02,.012,.008),smoothstep(.1,.35,sin(vO.y*88.+nn(vO*24.)*9.+vO.x*60.)));','ty'),S('#201510',.5,.3),S('#d9791c',.8,0)],
+ lod:()=>[S('#bfeaff',.05,.1,{emissive:'#1f6fb0',emissiveIntensity:.55}),S('#e9f8ff',.15,.5),S('#4e86a8',.4,0)],
+ lawa:()=>[pos(S('#1a1210',.8,.1),'float q=nn(vO*34.)*.65+nn(vO*80.)*.35;totalEmissiveRadiance+=vec3(3.4,.75,.06)*smoothstep(.09,.0,abs(q-.5));','la'),S('#3a1a10',.6,.3,{emissive:'#ff4a08',emissiveIntensity:.9}),S('#160e0c',.85,0)],
+ neon:()=>[pos(S('#120a2a',.25,.5),'float q=step(.72,fract(vO.y*17.+abs(vO.x)*9.));totalEmissiveRadiance+=mix(vec3(.05,2.4,2.6),vec3(2.6,.1,2.2),smoothstep(0.,.7,vO.y))*q;','ne'),S('#0a0a12',.3,.4,{emissive:'#10e6ff',emissiveIntensity:1.6}),S('#1a1030',.5,.2)],
+ zloto:()=>[S('#f7c244',.13,1,{emissive:'#4a2800',emissiveIntensity:.4}),S('#fff0c0',.12,1),S('#7a1230',.5,.1)]};
+const skc={},ROLE=new Map([[steel,0],[dark,0],[brz,1],[red,1],[wood,2],[lea,2],[clay,0],[clayD,1]]);
+export function reskin(g,id){const k=(id||'').replace('arm_','');for(const o of g.children){o.userData.m=o.userData.m||o.material;const L=SK[k]&&(skc[k]=skc[k]||SK[k]());o.material=L?L[ROLE.get(o.userData.m)??0]:o.userData.m}}
