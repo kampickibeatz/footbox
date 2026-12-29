@@ -1,5 +1,6 @@
 // Nowe światy: oaza, Olimp, wyspa i jesienny gaj oraz dwa tory tylko do wyścigów. Narzędzia do budowania przychodzą z maps.js.
 import * as T from 'three';
+import maps3 from './maps3.js';
 import {mergeVertices as mv} from 'three/addons/utils/BufferGeometryUtils.js';
 const smo=g=>{g.deleteAttribute('uv');g.deleteAttribute('normal');const q=mv(g,1e-3);q.computeVertexNormals();return q};
 const V=T.Vector3,PI=Math.PI,{sin,cos,abs,max,min,hypot:hyp,sqrt,floor}=Math,C=(...a)=>new T.Color(...a);
@@ -134,4 +135,4 @@ export default function more(k){const{R,pk,fb,ss,lerp,hh,NG,srgb,cv,mats,cap,uvw
   return{sun:['#ffe9c4',5.2],dir:sun.toArray(),hemi:['#bfdcf8','#8f8a50',1.0],fill:.42,fog:['#c4d2cf',200,2200],ex:1.02,fC:[1.5,1.25,.9],fA:[.38,.46,.5],fK:.55,dust:'#c6a26a',env:.9}}
  };
  const ground=(g,H,col,X,Z,st)=>{const nx=Math.round(X*2/st),nz=Math.round(Z*2/st),p=new Float32Array((nx+1)*(nz+1)*3),c=new Float32Array(p.length),u=new Float32Array((nx+1)*(nz+1)*2),ix=[];for(let j=0,o=0;j<=nz;j++)for(let i=0;i<=nx;i++,o++){const x=i/nx*2*X-X,z=j/nz*2*Z-Z;p[o*3]=x;p[o*3+1]=H(x,z);p[o*3+2]=z;col(x,z).toArray(c,o*3);u[o*2]=x*.35;u[o*2+1]=z*.35;if(i<nx&&j<nz){const a=o,d=o+nx+1;ix.push(a,d,a+1,a+1,d,d+1)}}const q=new T.BufferGeometry();q.setAttribute('position',new T.BufferAttribute(p,3));q.setAttribute('color',new T.BufferAttribute(c,3));q.setAttribute('uv',new T.BufferAttribute(u,2));q.setIndex(ix);q.computeVertexNormals();const nm=mats().rock.normalMap.clone();nm.wrapS=nm.wrapT=T.RepeatWrapping;const mt=new T.MeshStandardMaterial({vertexColors:true,roughness:.96,envMapIntensity:.6});mt.onBeforeCompile=s=>{s.vertexShader='varying vec3 vWs;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWs=(modelMatrix*vec4(transformed,1.)).xyz;');s.fragmentShader='varying vec3 vWs;\n'+NG+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float n=fbm(vWs.xz*1.7),q=ns(vWs.xz*9.);diffuseColor.rgb*=.74+.36*n+.16*q;}')};mt.customProgramCacheKey=()=>'grunt';const o=new T.Mesh(q,mt);o.receiveShadow=true;g.add(o);return o};
- return B}
+ return Object.assign(B,maps3({...k,palm,tree,seaM,seaMesh,row,every,vcol,merge,ground,column,mkTrack,veg}))}

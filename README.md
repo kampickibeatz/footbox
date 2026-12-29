@@ -8,6 +8,19 @@ Piłka nożna gladiatorów z pierwszej osoby: gole, boks, broń na arenie i rzuc
 2. **Source**: Deploy from a branch, **Branch**: `main`, folder `/ (root)`, **Save**.
 3. Po minucie lub dwóch gra działa pod `https://kampickibeatz.github.io/footbox/`.
 
+## Mapy
+
+Każdy tryb ma własny zestaw map (`SETS` w `maps.js`), a „Losowa” kręci kołem z kartami map.
+
+- 1 na 1: Studnia głodnych, Most nad przepaścią, Katakumby
+- 3 na 3: Koloseum, Targ w Pompejach, Pokład triremy, Port w Ostii, Gaj druidów
+- 5 na 5: Forum Romanum, Obóz legionów, Koloseum nocą, Zimowy obóz, Olimp
+- Rzut kolegą: Kuźnia Wulkana, Zagroda, Krater Etny
+- Zbijak: Termy Karakalli, Biblioteka Aleksandryjska, Oaza faraona
+- Chaos: Stół olbrzyma, Sen Bachusa, Wyspa rozbitków
+- Wyścigi: Circus Maximus, Szlak maratoński, Alpejska przełęcz, Czerwony wąwóz
+- Pusta Planeta (1 na 1, 3 na 3, 5 na 5, Chaos): boisko leży wewnątrz kuli. Gra liczy świat na płasko, a `bend.js` zawija go na karcie graficznej.
+
 ## Tryby
 
 - **1 na 1** do 3 goli albo 90 sekund, **3 na 3** i **5 na 5** z autami, rożnymi, spalonymi, faulami i karnymi (do wyłączenia w ustawieniach)
